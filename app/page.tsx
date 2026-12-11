@@ -2,6 +2,7 @@ import React from "react";
 import Hero from "@/components/sections/Hero";
 import CompanionCard from "@/components/companions/CompanionCard/CompanionCard";
 import CTA from "@/components/sections/CTA";
+import Subjects from "@/components/sections/Subjects";
 import { getAllCompanions } from "@/lib/actions/companion.actions";
 import { getSubjectColor } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ const Page = async () => {
         </section>*/}
       </main>
       <CTA />
+      <Subjects />
     </>
   );
 };

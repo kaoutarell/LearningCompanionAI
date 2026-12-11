@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { ROUTES } from "@/constants/navigation";
 
 const Hero = () => {
   return (
@@ -19,7 +20,7 @@ const Hero = () => {
           subjects, and learn through natural voice conversations anytime you
           like.
         </p>
-        <Link href="/sign-in" className="hero-cta">
+        <Link href={ROUTES.signUp} className="hero-cta">
           Get started <span className="hero-cta-arrow">→</span>
         </Link>
       </div>

@@ -3,27 +3,41 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import type { NavItem } from "@/constants/navigation";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Companions", href: "/companions" },
-  { label: "My Journey", href: "/my-journey" },
-];
+type NavItemsProps = {
+  items: NavItem[];
+  className?: string;
+  linkClassName?: string;
+  onNavigate?: () => void;
+};
 
-const NavItems = () => {
+// In-page anchors ("/#subjects") never count as the active page.
+const isActiveLink = (href: string, pathname: string) => {
+  if (href.includes("#")) return false;
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+};
+
+const NavItems = ({
+  items,
+  className = "nav-items",
+  linkClassName = "nav-link",
+  onNavigate,
+}: NavItemsProps) => {
   const pathname = usePathname();
 
   return (
-    <div className="nav-items">
-      {navItems.map(({ label, href }) => {
-        const isActive =
-          href === "/" ? pathname === "/" : pathname.startsWith(href);
+    <div className={className}>
+      {items.map(({ label, href }) => {
+        const isActive = isActiveLink(href, pathname);
 
         return (
           <Link
-            key={label}
+            key={href}
             href={href}
-            className={cn("nav-link", isActive && "active")}
+            onClick={onNavigate}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(linkClassName, isActive && "active")}
           >
             {label}
           </Link>

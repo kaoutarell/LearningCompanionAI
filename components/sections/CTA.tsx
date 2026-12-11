@@ -7,6 +7,7 @@ const CTA = () => {
 
   return (
     <section
+      id="how-it-works"
       className="cta-section"
       style={{
         position: "relative",

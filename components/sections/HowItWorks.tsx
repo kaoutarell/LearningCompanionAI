@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useScrollReveal } from "@/lib/useScrollReveal";
+import { ROUTES } from "@/constants/navigation";
 import { StepAccount, StepPlan, StepBuild } from "../ui/StepAnimations";
 
 const steps = [
@@ -102,7 +103,7 @@ const HowItWorks = () => {
       <StepArrow dir="to-left" />
       <Step step={steps[2]} index={2} />
 
-      <Link href="/sign-in" className="how-cta">
+      <Link href={ROUTES.signUp} className="how-cta">
         Get started, it's free <span>→</span>
       </Link>
     </div>
